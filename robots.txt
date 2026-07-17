@@ -1,0 +1,11 @@
+# robots.txt for Dream Communication (DC)
+# Allow all crawlers full access for maximum SEO indexing
+
+User-agent: *
+Allow: /
+
+# Point crawlers to sitemap
+Sitemap: https://dreamcommunication.42web.io/sitemap.xml
+
+# Crawl delay hint (optional — respected by some bots)
+Crawl-delay: 5

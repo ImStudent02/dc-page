@@ -1,0 +1,6 @@
+# DC Page — Git Ignore
+.env
+core/env.php
+/config.php
+data/
+*.log
