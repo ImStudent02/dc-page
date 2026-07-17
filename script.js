@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const consoleLines = document.querySelectorAll(".console-line");
 
     let animationId = null;
+    let restartTimeoutId = null; // Track timeout to prevent multi-looping
 
     // Helper to get coordinates of element relative to SVG container
     function getCenterCoords(element) {
@@ -95,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
         function step() {
             if (currentStep >= points.length - 1) {
                 // Restart cycle after a delay
-                setTimeout(() => {
+                restartTimeoutId = setTimeout(() => {
                     relays.forEach(r => r.classList.remove("active"));
                     animatePacket();
                 }, 2000);
@@ -135,12 +136,18 @@ document.addEventListener("DOMContentLoaded", () => {
     animatePacket();
 
     // Redraw connections on window resize to ensure responsiveness
+    let resizeTimeout;
     window.addEventListener("resize", () => {
-        if (animationId) {
-            cancelAnimationFrame(animationId);
-        }
-        drawConnectionLine();
-        animatePacket();
+        // Clear all running animations and timeouts
+        clearTimeout(resizeTimeout);
+        if (animationId) cancelAnimationFrame(animationId);
+        if (restartTimeoutId) clearTimeout(restartTimeoutId);
+
+        // Debounce the resize event to prevent lag
+        resizeTimeout = setTimeout(() => {
+            drawConnectionLine();
+            animatePacket();
+        }, 150);
     });
 
     // ── Client-side email hashing for extra privacy ───────────────────────────
